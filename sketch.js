@@ -86,14 +86,13 @@ let stageNum = 1;
 
 function setup() {
 
-
   createCanvas(400, 400);
-
-  let startButton = createButton('Start The Game');
 
 }
 
 function drawBoard( board, boardsAnswer ){
+
+  textSize(18);
 
   for ( let x = 0; x <= 9; x++ ) {
 
@@ -112,6 +111,26 @@ function drawBoard( board, boardsAnswer ){
 
   }
 
+  for ( let rows = 0; rows < 9; rows++ ){
+
+    for ( let column = 0; column < 9; column++ ) {
+
+      if ( board[rows][column] != 0 )
+      {
+        textStyle(BOLD);
+
+      } else {
+
+        textStyle(NORMAL);
+
+      }
+
+        text( board[rows][column] , column * 35 + 53, rows * 35 + 73);
+      
+    }
+
+  }
+
 }
 
 function draw() {
@@ -124,6 +143,18 @@ function draw() {
   if ( stageNum == 1 ) {
 
     drawBoard(board1, board1Answer);
+
+  }
+
+  if ( stageNum == 2 ) {
+
+    drawBoard(board2, board2Answer);
+
+  }
+
+  if ( stageNum == 3 ) {
+
+    drawBoard(board3, board3Answer);
 
   }
 
