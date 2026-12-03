@@ -82,23 +82,33 @@ let board3Answer = [
 
 ];
 
+let stageNum = 1;
+
 function setup() {
+
+
   createCanvas(400, 400);
+
+  let startButton = createButton('Start The Game');
+
 }
 
 function drawBoard( board, boardsAnswer ){
 
-  for ( let x = 0; x < 9; x++) {
+  for ( let x = 0; x <= 9; x++ ) {
 
-    for ( let y = 0; y < 9; y++ ) {
+    if ( x % 3 == 0 ) {
 
-      if ( board[x][y] !=0 ){
+      strokeWeight(3);
 
-        
+    } else {
 
-      }
+      strokeWeight(1);
 
     }
+
+    line( (x * 35) + 40, 50, (x * 35) + 40, 365)
+    line(40, (x * 35) + 50, 355, (x * 35) + 50)
 
   }
 
@@ -106,4 +116,15 @@ function drawBoard( board, boardsAnswer ){
 
 function draw() {
   background(220);
+
+  if ( stageNum == 0) {
+
+  }
+
+  if ( stageNum == 1 ) {
+
+    drawBoard(board1, board1Answer);
+
+  }
+
 }
