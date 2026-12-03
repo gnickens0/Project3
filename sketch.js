@@ -83,6 +83,7 @@ let board3Answer = [
 ];
 
 let stageNum = 1;
+let completionNum = 0;
 
 function setup() {
 
@@ -93,6 +94,7 @@ function setup() {
 function drawBoard( board, boardsAnswer ){
 
   textSize(18);
+  completionNum = 0;
 
   for ( let x = 0; x <= 9; x++ ) {
 
@@ -123,10 +125,16 @@ function drawBoard( board, boardsAnswer ){
 
         textStyle(NORMAL);
 
-      }
+      } 
 
         text( board[rows][column] , column * 35 + 53, rows * 35 + 73);
-      
+        
+      if ( board[rows][column] === boardsAnswer[rows][column] )
+      {
+
+        completionNum++;
+        
+      }
     }
 
   }
@@ -143,18 +151,24 @@ function draw() {
   if ( stageNum == 1 ) {
 
     drawBoard(board1, board1Answer);
+    textStyle(BOLD);
+    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
 
   if ( stageNum == 2 ) {
 
     drawBoard(board2, board2Answer);
+    textStyle(BOLD);
+    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
 
   if ( stageNum == 3 ) {
 
     drawBoard(board3, board3Answer);
+    textStyle(BOLD);
+    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
 
