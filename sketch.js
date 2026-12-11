@@ -82,12 +82,55 @@ let board3Answer = [
 
 ];
 
-let stageNum = 1;
+let firstLines = ['Does it hurt?', 'Knowing that you are unlike the people around you?', 'That youll never be like them at all?'];
+let secLines = ['You watch them laugh, joke, go to eachother', 'They make it look so easy dont they?', 'Why were you made like this?'];
+let thirdLines = ['You can try as hard as you want', 'You know you can never be like them', 'They will never understand you either.'];
+let finalLines = ['That is okay, at least as okay as it can be', 'Sometimes they will try', 'They will not be able to fully understand you', 'But someday, someone will try'];
+
+let stageNum = 0;
 let completionNum = 0;
 
 function setup() {
 
   createCanvas(400, 400);
+
+}
+
+function startScreen(){
+
+  push();
+  textAlign(CENTER);
+  textStyle(BOLD);
+  textSize(35);
+  text('What is on your mind?', width / 2, 100);
+  pop();
+
+}
+
+function runIntro(){
+
+  if ( stageNum == 0 ) {
+
+    push();
+    textSize(25);
+    pop();
+
+  } else if ( stageNum == 1 ) {
+
+    push();
+    pop();
+
+  } else if ( stageNum == 2 ) {
+
+    push();
+    pop();
+
+  } else if ( stageNum == 3 ) {
+
+    push();
+    pop();
+
+  }
 
 }
 
