@@ -96,14 +96,39 @@ function setup() {
 
 }
 
+function mousePressed(){
+
+  if ( stageNum == 0 ) {
+
+    stageNum++;
+
+  }
+
+  if ( stageNum == 4 ){ 
+
+    stageNum = 0;
+
+  }
+}
+
 function startScreen(){
 
   push();
   textAlign(CENTER);
   textStyle(BOLD);
-  textSize(35);
+  textSize(25);
   text('What is on your mind?', width / 2, 100);
+  text('Why do you feel this way?', width / 2, 200);
+  
+  textSize(15);
+  text('Click to start game', width / 2, 300);
   pop();
+
+}
+
+function endScreen() {
+
+
 
 }
 
@@ -189,10 +214,13 @@ function draw() {
 
   if ( stageNum == 0) {
 
+    startScreen();
+
   }
 
   if ( stageNum == 1 ) {
 
+    runIntro();
     drawBoard(board1, board1Answer);
     textStyle(BOLD);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
@@ -201,6 +229,7 @@ function draw() {
 
   if ( stageNum == 2 ) {
 
+    runIntro();
     drawBoard(board2, board2Answer);
     textStyle(BOLD);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
@@ -209,9 +238,16 @@ function draw() {
 
   if ( stageNum == 3 ) {
 
+    runIntro();
     drawBoard(board3, board3Answer);
     textStyle(BOLD);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
+
+  }
+
+  if ( stageNum == 4 ){
+
+    runIntro();
 
   }
 
