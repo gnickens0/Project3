@@ -135,7 +135,7 @@ let lineIndex = 0;
 let lastLetter = 0;
 let lineDone = 0;
 
-let stageNum = 1;
+let stageNum = 0;
 let transitoning = false;
 let completionNum = 0;
 
@@ -185,6 +185,15 @@ function callBase(){
 
 }
 
+function runTransition(){
+
+  transitoning = true;
+  lineNum = 0;
+  lineIndex =0;
+  lastLetter = millis();
+
+}
+
 function mousePressed(){
 
   if ( stageNum == 0 ) {
@@ -217,6 +226,7 @@ function mousePressed(){
   let row = floor( (mouseY - 50) / 35);
 
   if ( row >= 0 && row < 9 ){
+
     if ( column >= 0 && column < 9){
 
       pickRow = row;
@@ -256,11 +266,8 @@ function keyPressed(){
 
       refBoard[pickRow][pickCol] = int(key);
 
-    } else if ( keyCode == BACKSPACE || keyCode == DELETE ) {
-
-      refBoard[pickRow][pickCol] = 0;
-
-    }
+    } 
+    
 
   }
 
@@ -445,11 +452,16 @@ function drawBoard( board, boardsAnswer, baseNums){
 }
 
 function draw() {
+
   background(220);
 
   if ( stageNum == 0) {
 
     startScreen();
+
+  } else if ( transitoning == true ){
+
+    runIntro();
 
   }
 
