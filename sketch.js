@@ -135,7 +135,7 @@ let lineIndex = 0;
 let lastLetter = 0;
 let lineDone = 0;
 
-let stageNum = 1;
+let stageNum = 0;
 let transitoning = false;
 let completionNum = 0;
 
@@ -199,7 +199,7 @@ function mousePressed(){
   if ( stageNum == 0 ) {
 
     stageNum = 1;
-    runIntro();
+    runTransition();
     return;
 
   }
@@ -466,9 +466,7 @@ function draw() {
 
     runIntro();
 
-  }
-
-  if ( stageNum == 4 ){
+  } else if ( stageNum == 4 ){
 
     endScreen();
 
