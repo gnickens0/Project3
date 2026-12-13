@@ -12,6 +12,21 @@ let board1 = [
 
 ];
 
+let set1 = [
+
+  [8, 0, 0, 5, 6, 4, 0, 0, 2],
+  [0, 0, 1, 0, 8, 0, 9, 0 ,0],
+  [5, 0, 0, 1, 0, 9, 0, 0, 7],
+  [0, 0, 0, 8, 3, 1, 0, 0, 0],
+  [0, 1, 0, 6, 4, 5, 0, 9, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 5, 0, 0, 7, 0, 0, 3, 0],
+  [2, 6, 0, 3, 1, 8, 0, 4, 9],
+  [1, 3, 4, 9, 0, 6, 7, 2, 8]
+
+];
+
+
 let board1Answer = [
 
   [8, 7, 9, 5, 6, 4, 3, 1, 2],
@@ -27,6 +42,20 @@ let board1Answer = [
 ];
 
 let board2 = [
+
+  [0, 0, 0, 6, 5, 0, 0, 0, 0],
+  [7, 0, 0, 0, 4, 0, 9, 5, 2],
+  [3, 0, 5, 1, 0, 0, 0, 0, 4],
+  [0, 0, 3, 0, 0, 0, 0, 4, 5],
+  [2, 0, 7, 0, 0, 0, 0, 9, 0],
+  [4, 0, 0, 5, 2, 6, 0, 7, 0],
+  [0, 7, 0, 0, 0, 8, 5, 0, 0],
+  [0, 0, 4, 0, 0, 0, 7, 2, 0],
+  [0, 9, 0, 0, 0, 5, 0, 6, 0]
+
+];
+
+let set2 = [
 
   [0, 0, 0, 6, 5, 0, 0, 0, 0],
   [7, 0, 0, 0, 4, 0, 9, 5, 2],
@@ -68,6 +97,21 @@ let board3 = [
 
 ];
 
+let set3 = [
+
+  [0, 5, 9, 0, 0, 0, 6, 0, 7],
+  [0, 0, 0, 0, 4, 8, 0, 0, 0],
+  [0, 2, 6, 5, 0, 0, 0, 0, 0],
+  [7, 0, 0, 0, 0, 0, 0, 0, 8],
+  [0, 0, 0, 3, 8, 9, 0, 0, 0],
+  [1, 0, 0, 0, 0, 0, 0, 2, 0],
+  [0, 7, 0, 0, 0, 4, 3, 0, 0],
+  [2, 0, 0, 1, 0, 0, 0, 0, 0],
+  [0, 0, 0, 9, 3, 0, 5, 0, 0]
+
+];
+
+
 let board3Answer = [
 
   [4, 5, 9, 2, 1, 3, 6, 8, 7],
@@ -87,12 +131,51 @@ let secLines = ['You watch them laugh, joke, go to eachother', 'They make it loo
 let thirdLines = ['You can try as hard as you want', 'You know you can never be like them', 'They will never understand you either.'];
 let finalLines = ['That is okay, at least as okay as it can be', 'Sometimes they will try', 'They will not be able to fully understand you', 'But someday, someone will try'];
 
-let stageNum = 0;
+let stageNum = 1;
 let completionNum = 0;
+
+let pickRow = -1;
+let pickCol = -1;
 
 function setup() {
 
   createCanvas(400, 400);
+
+}
+
+function callBoard(){
+
+  if ( stageNum == 1 ){
+
+    return board1;
+
+  }
+  
+  if ( stageNum == 2 ){
+
+    return board2;
+
+  }
+
+  return board3;
+
+}
+
+function callBase(){
+
+  if ( stageNum == 1 ){
+
+    return set1;
+
+  }
+  
+  if ( stageNum == 2 ){
+
+    return set2;
+
+  }
+
+  return set3;
 
 }
 
@@ -101,7 +184,20 @@ function mousePressed(){
   if ( stageNum == 0 ) {
 
     stageNum++;
+    runIntro();
 
+  }
+
+  let column = floor( (mouseX - 40) / 35 );
+  let row = floor( (mouseY - 50) / 35);
+
+  if ( row >= 0 && row < 9 ){
+    if ( column >= 0 && column < 9){
+
+      pickRow = row;
+      pickCol = column;
+
+    }
   }
 
   if ( stageNum == 4 ){ 
@@ -109,6 +205,27 @@ function mousePressed(){
     stageNum = 0;
 
   }
+}
+
+function keyPressed(){
+
+  let refBoard = callBoard();
+  let refBase = callBase();
+
+  if ( refBase[pickRow][pickCol] == 0 ) {
+
+    if ( key >= '1' && key <= '9' ){
+
+      refBoard[pickRow][pickCol] = int(key);
+
+    } else if ( keyCode == BACKSPACE ) {
+
+      refBoard[pickRow][pickCol] = 0;
+
+    }
+
+  }
+
 }
 
 function startScreen(){
@@ -159,10 +276,39 @@ function runIntro(){
 
 }
 
-function drawBoard( board, boardsAnswer ){
+function drawBoard( board, boardsAnswer, baseNums){
 
   textSize(18);
   completionNum = 0;
+
+  if ( pickRow != -1 && pickCol != -1 ) {
+
+    noStroke();
+    fill(229, 231, 235);
+    rect( ( pickCol * 35 ) + 40, ( pickRow * 35 ) + 50, 35, 35);
+
+  }
+
+  let hoverCColor = floor( ( mouseX - 40 ) / 35 );
+  let hoverRColor = floor( ( mouseY - 50 ) / 35 );
+
+  if ( hoverRColor >= 0 && hoverRColor < 9 ){
+
+    if ( hoverCColor >= 0 && hoverCColor < 9){
+
+      if ( baseNums[hoverRColor][hoverCColor] == 0 ){
+
+        noStroke();
+        fill(170, 170, 170, 100);
+        rect( ( hoverCColor * 35 ) + 40, ( hoverRColor * 35 ) + 40, 35, 35);
+
+      }
+
+    }
+
+  }
+
+  stroke(0);
 
   for ( let x = 0; x <= 9; x++ ) {
 
@@ -181,17 +327,23 @@ function drawBoard( board, boardsAnswer ){
 
   }
 
+  noStroke();
+
   for ( let rows = 0; rows < 9; rows++ ){
 
     for ( let column = 0; column < 9; column++ ) {
 
       if ( board[rows][column] != 0 )
       {
-        textStyle(BOLD);
+        if( baseNums[rows][column] !=0 ){
 
+          textStyle(BOLD);
+
+        }
       } else {
 
-        textStyle(NORMAL);
+        
+        textStyle(ITALIC);
 
       } 
 
@@ -221,7 +373,7 @@ function draw() {
   if ( stageNum == 1 ) {
 
     runIntro();
-    drawBoard(board1, board1Answer);
+    drawBoard(board1, board1Answer, set1);
     textStyle(BOLD);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
@@ -230,7 +382,7 @@ function draw() {
   if ( stageNum == 2 ) {
 
     runIntro();
-    drawBoard(board2, board2Answer);
+    drawBoard(board2, board2Answer, set2);
     textStyle(BOLD);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
@@ -239,7 +391,7 @@ function draw() {
   if ( stageNum == 3 ) {
 
     runIntro();
-    drawBoard(board3, board3Answer);
+    drawBoard(board3, board3Answer, set3);
     textStyle(BOLD);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
