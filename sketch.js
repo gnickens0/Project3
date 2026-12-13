@@ -135,7 +135,7 @@ let lineIndex = 0;
 let lastLetter = 0;
 let lineDone = 0;
 
-let stageNum = 0;
+let stageNum = 1;
 let transitoning = false;
 let completionNum = 0;
 
@@ -189,7 +189,7 @@ function runTransition(){
 
   transitoning = true;
   lineNum = 0;
-  lineIndex =0;
+  lineIndex = 0;
   lastLetter = millis();
 
 }
@@ -325,7 +325,7 @@ function typeWriter( line ){
 
     }
 
-  } else if ( millis() > lineDone + 100 ) {
+  } else if ( millis() > lineDone + 2000 ) {
 
     lineNum++;
     lineIndex = 0;
@@ -368,6 +368,9 @@ function drawBoard( board, boardsAnswer, baseNums){
 
   textSize(18);
   completionNum = 0;
+
+  fill(229, 231, 235);
+  rect(40, 50, 315, 315);
 
   if ( pickRow != -1 && pickCol != -1 ) {
 
@@ -469,35 +472,41 @@ function draw() {
 
     endScreen();
 
-  }
+  } else {
 
-  if ( stageNum == 1 ) {
+    if ( stageNum == 1 ) {
 
     drawBoard(board1, board1Answer, set1);
+    textStyle(BOLD);
+    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
 
   if ( stageNum == 2 ) {
 
     drawBoard(board2, board2Answer, set2);
+    textStyle(BOLD);
+    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
+
    
   }
 
   if ( stageNum == 3 ) {
 
     drawBoard(board3, board3Answer, set3);
+    textStyle(BOLD);
+    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
-
-  textStyle(BOLD);
-  text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   if ( completionNum == 81 ){
 
     stageNum++
     pickCol = -1;
     pickRow = -1;
-    runIntro();
+    runTransition();
+
+  }
 
   }
 
