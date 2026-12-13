@@ -130,8 +130,13 @@ let firstLines = ['Does it hurt?', 'Knowing that you are unlike the people aroun
 let secLines = ['You watch them laugh, joke, go to eachother', 'They make it look so easy dont they?', 'Why were you made like this?'];
 let thirdLines = ['You can try as hard as you want', 'You know you can never be like them', 'They will never understand you either.'];
 let finalLines = ['That is okay, at least as okay as it can be', 'Sometimes they will try', 'They will not be able to fully understand you', 'But someday, someone will try'];
+let lineNum = 0;
+let lineIndex = 0;
+let lastLetter = 0;
+let lineDone = 0;
 
 let stageNum = 1;
+let transitoning = false;
 let completionNum = 0;
 
 let pickRow = -1;
@@ -140,6 +145,7 @@ let pickCol = -1;
 function setup() {
 
   createCanvas(400, 400);
+  cursor(CROSS);
 
 }
 
@@ -183,8 +189,27 @@ function mousePressed(){
 
   if ( stageNum == 0 ) {
 
-    stageNum++;
+    stageNum = 1;
     runIntro();
+    return;
+
+  }
+
+  if ( transitoning == true ){
+
+    return;
+
+  }
+
+  if ( stageNum == 4 ){ 
+
+    board1 = set1;
+    board2 = set2;
+    board3 = set3;
+    pickCol = -1;
+    pickRow = -1;
+    stageNum = 0;
+    return;
 
   }
 
@@ -200,14 +225,27 @@ function mousePressed(){
     }
   }
 
-  if ( stageNum == 4 ){ 
-
-    stageNum = 0;
-
-  }
 }
 
 function keyPressed(){
+
+  if ( stageNum < 1 || stageNum > 3 ){
+
+    return;
+
+  }
+  
+  if ( transitoning == true ){
+
+    return;
+
+  }
+
+  if ( pickRow == -1 || pickCol == -1 ){
+
+    return;
+
+  }
 
   let refBoard = callBoard();
   let refBase = callBase();
@@ -218,7 +256,7 @@ function keyPressed(){
 
       refBoard[pickRow][pickCol] = int(key);
 
-    } else if ( keyCode == BACKSPACE ) {
+    } else if ( keyCode == BACKSPACE || keyCode == DELETE ) {
 
       refBoard[pickRow][pickCol] = 0;
 
@@ -245,32 +283,75 @@ function startScreen(){
 
 function endScreen() {
 
+  push();
+  textAlign(CENTER);
+  textStyle(ITALIC);
+  textSize(20);
+  text('It is important to reflect. Be aware but be kind', width / 2, 200);
+  text('Click to reset game', width / 2, 250);
+  pop();
 
+}
+
+function typeWriter( line ){
+
+  let reading = line[lineNum];
+
+  push();
+  textAlign(LEFT, CENTER);
+  textSize(20);
+  text( reading.substring(0, lineIndex), 20, 0, width - 40, height);
+  pop();
+
+  if ( lineIndex < reading.length ){
+
+    if ( millis() > lastLetter + 100 ){
+
+      lineIndex++;
+      lastLetter = millis();
+
+      if ( lineIndex == reading.length ){
+
+        lineDone = millis();
+
+      }
+
+    }
+
+  } else if ( millis() > lineDone + 100 ) {
+
+    lineNum++;
+    lineIndex = 0;
+    lastLetter = millis();
+
+    if ( lineNum >= line.length ){
+
+      transitoning = false;
+
+    }
+
+  }
 
 }
 
 function runIntro(){
 
-  if ( stageNum == 0 ) {
+  
+  if ( stageNum == 1 ) {
 
-    push();
-    textSize(25);
-    pop();
-
-  } else if ( stageNum == 1 ) {
-
-    push();
-    pop();
+    typeWriter(firstLines);
 
   } else if ( stageNum == 2 ) {
 
-    push();
-    pop();
+    typeWriter(secLines);
 
   } else if ( stageNum == 3 ) {
 
-    push();
-    pop();
+    typeWriter(thirdLines);
+
+  } else if ( stageNum == 4 ){
+
+    typeWriter(finalLines);
 
   }
 
@@ -299,8 +380,8 @@ function drawBoard( board, boardsAnswer, baseNums){
       if ( baseNums[hoverRColor][hoverCColor] == 0 ){
 
         noStroke();
-        fill(170, 170, 170, 100);
-        rect( ( hoverCColor * 35 ) + 40, ( hoverRColor * 35 ) + 40, 35, 35);
+        fill(170, 170, 170, 150);
+        rect( ( hoverCColor * 35 ) + 40, ( hoverRColor * 35 ) + 50, 35, 35);
 
       }
 
@@ -333,19 +414,21 @@ function drawBoard( board, boardsAnswer, baseNums){
 
     for ( let column = 0; column < 9; column++ ) {
 
-      if ( board[rows][column] != 0 )
-      {
+      if ( board[rows][column] != 0 ){
+
         if( baseNums[rows][column] !=0 ){
 
+          fill(51, 65, 85);
           textStyle(BOLD);
 
-        }
-      } else {
+        } 
 
-        
-        textStyle(ITALIC);
+        } else {
 
-      } 
+          fill(168, 138, 100);
+          textStyle(NORMAL);
+
+      }
 
         text( board[rows][column] , column * 35 + 53, rows * 35 + 73);
         
@@ -370,35 +453,38 @@ function draw() {
 
   }
 
+  if ( stageNum == 4 ){
+
+    endScreen();
+
+  }
+
   if ( stageNum == 1 ) {
 
-    runIntro();
     drawBoard(board1, board1Answer, set1);
-    textStyle(BOLD);
-    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
 
   if ( stageNum == 2 ) {
 
-    runIntro();
     drawBoard(board2, board2Answer, set2);
-    textStyle(BOLD);
-    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
-
+   
   }
 
   if ( stageNum == 3 ) {
 
-    runIntro();
     drawBoard(board3, board3Answer, set3);
-    textStyle(BOLD);
-    text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
 
-  if ( stageNum == 4 ){
+  textStyle(BOLD);
+  text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
+  if ( completionNum == 81 ){
+
+    stageNum++
+    pickCol = -1;
+    pickRow = -1;
     runIntro();
 
   }
