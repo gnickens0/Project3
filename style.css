@@ -3,12 +3,14 @@ html, body {
   padding: 0;
   align-items: center;
   text-align: center;
+  cursor: crosshair;
 }
 
 h1 {
 
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  font-size: 125px;
+  font-size: 85px;
+  font-weight: 200;
   padding-bottom: 10px;
 
 }
@@ -19,10 +21,19 @@ body {
 
 }
 
+hr {
+
+  border-width: 10px;
+  border-color: #120600;
+  border-style: double;
+
+}
+
 p {
 
   text-align: justify;
   margin: 40px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 
 }
 
@@ -47,6 +58,7 @@ canvas {
   margin-inline: auto;
   
 }
+
 
 a {
 
