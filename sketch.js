@@ -126,6 +126,10 @@ let board3Answer = [
 
 ];
 
+let openWord = [];
+const introWords = "SONDER"
+const wordSpeed = 0.015
+
 let firstLines = ['Does it hurt?', 'Knowing that you are unlike the people around you?', 'That youll never be like them at all?'];
 let secLines = ['You watch them laugh, joke, go to eachother', 'They make it look so easy dont they?', 'Why were you made like this?'];
 let thirdLines = ['You can try as hard as you want', 'You know you can never be like them', 'They will never understand you either.'];
@@ -276,6 +280,27 @@ function keyPressed(){
 function startScreen(){
 
   push();
+
+  let levels = 255;
+  let shapeScale = 0.05;
+
+  for ( let y = 0; y <= 100; y += 1){
+
+    for ( let x = 0; x <= 100; x += 1 ){
+
+      let cloudX = shapeScale * x;
+      let cloudY = shapeScale * y;
+      let cloudMove = shapeScale * frameCount;
+
+      let movement = levels * noise( cloudX, cloudY, cloudMove );
+
+      fill(movement);
+
+    }
+
+  }
+
+
   textAlign(CENTER);
   textStyle(BOLD);
   textSize(25);
@@ -283,7 +308,23 @@ function startScreen(){
   text('Why do you feel this way?', width / 2, 200);
   
   textSize(15);
+  fill(0);
   text('Click to start game', width / 2, 300);
+
+  ellipseMode(CENTER);
+  noStroke();
+
+  for ( let x = 0; x <= 20; x++){
+
+    for ( let y = 0; y <= 20; y++){
+
+      fill(170, 170, 170, 50);
+      circle(random(width), random(height), 20);
+
+    }
+
+  }
+
   pop();
 
 }
@@ -294,8 +335,12 @@ function endScreen() {
   textAlign(CENTER);
   textStyle(ITALIC);
   textSize(20);
-  text('It is important to reflect. Be aware but be kind', width / 2, 200);
-  text('Click to reset game', width / 2, 250);
+  text('It is important to reflect.', width / 2, 160);
+  text('Be aware, Be kind,', width / 2, 180);
+  text('Know that these feelings are temporary', width / 2, 200);
+
+  textSize(15);
+  text('Click to reset game', width / 2, 280);
   pop();
 
 }
@@ -343,7 +388,6 @@ function typeWriter( line ){
 
 function runIntro(){
 
-  
   if ( stageNum == 1 ) {
 
     typeWriter(firstLines);
