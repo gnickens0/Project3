@@ -126,10 +126,6 @@ let board3Answer = [
 
 ];
 
-let openWord = [];
-const introWords = "SONDER"
-const wordSpeed = 0.015
-
 let firstLines = ['Does it hurt?', 'Knowing that you are unlike the people around you?', 'That youll never be like them at all?'];
 let secLines = ['You watch them laugh, joke, go to eachother', 'They make it look so easy dont they?', 'Why were you made like this?'];
 let thirdLines = ['You can try as hard as you want', 'You know you can never be like them', 'They will never understand you either.'];
