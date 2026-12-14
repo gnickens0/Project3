@@ -145,7 +145,7 @@ let image3;
 let image4;
 let image5;
 
-let stageNum = 1;
+let stageNum = 0;
 let transitoning = false;
 let completionNum = 0;
 

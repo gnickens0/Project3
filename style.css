@@ -5,6 +5,14 @@ html, body {
   text-align: center;
 }
 
+h1 {
+
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 125px;
+  padding-bottom: 10px;
+
+}
+
 body {
 
   background-color: #a68a64;
@@ -26,6 +34,12 @@ main {
 
 }
 
+.boxes {
+
+  background-color: #f5dbb6;
+  padding: 20px;
+
+}
 
 canvas {
 
@@ -36,6 +50,8 @@ canvas {
 
 a {
 
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: xx-large;
   text-align: justify;
   text-decoration: none;
   margin: 20px;
