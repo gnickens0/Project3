@@ -139,6 +139,11 @@ let lineIndex = 0;
 let lastLetter = 0;
 let lineDone = 0;
 
+let image1;
+let image2;
+let image3;
+let image4;
+
 let stageNum = 0;
 let transitoning = false;
 let completionNum = 0;
@@ -146,10 +151,15 @@ let completionNum = 0;
 let pickRow = -1;
 let pickCol = -1;
 
-function setup() {
+async function setup() {
 
   createCanvas(400, 400);
   cursor(CROSS);
+
+  image1 = await loadImage('assets/image1.jpg');
+  image2 = await loadImage('assets/image2.jpg');
+  image3 = await loadImage('assets/image3.jpg');
+  image4 = await loadImage('assets/image4.jpg');
 
 }
 
@@ -300,16 +310,11 @@ function startScreen(){
 
   }
 
-
   textAlign(CENTER);
   textStyle(BOLD);
   textSize(25);
   text('What is on your mind?', width / 2, 100);
   text('Why do you feel this way?', width / 2, 200);
-  
-  textSize(15);
-  fill(0);
-  text('Click to start game', width / 2, 300);
 
   ellipseMode(CENTER);
   noStroke();
@@ -326,6 +331,20 @@ function startScreen(){
   }
 
   pop();
+
+  noStroke();
+
+  fill(166, 138, 100);
+  rect( 120, 265, 165, 60, 25);
+
+  fill(229, 231, 235);
+  rect( 125, 270, 155, 50, 25);
+
+  
+  textSize(15);
+  textStyle(ITALIC);
+  fill(0);
+  text('Click to start game', 140, 300);
 
 }
 
@@ -352,6 +371,7 @@ function typeWriter( line ){
   push();
   textAlign(LEFT, CENTER);
   textSize(20);
+  fill(255);
   text( reading.substring(0, lineIndex), 20, 0, width - 40, height);
   pop();
 
@@ -390,18 +410,22 @@ function runIntro(){
 
   if ( stageNum == 1 ) {
 
+    image(image1, 0, 0, width, height);
     typeWriter(firstLines);
 
   } else if ( stageNum == 2 ) {
 
+    image(image2, 0, 0, width, height);
     typeWriter(secLines);
 
   } else if ( stageNum == 3 ) {
 
+    image(image3, 0, 0, width, height);
     typeWriter(thirdLines);
 
   } else if ( stageNum == 4 ){
 
+    image(image4, 0, 0, width, height);
     typeWriter(finalLines);
 
   }
