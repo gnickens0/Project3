@@ -143,8 +143,9 @@ let image1;
 let image2;
 let image3;
 let image4;
+let image5;
 
-let stageNum = 0;
+let stageNum = 1;
 let transitoning = false;
 let completionNum = 0;
 
@@ -160,6 +161,7 @@ async function setup() {
   image2 = await loadImage('assets/image2.jpg');
   image3 = await loadImage('assets/image3.jpg');
   image4 = await loadImage('assets/image4.jpg');
+  image5 = await loadImage('assets/image5.jpg');
 
 }
 
@@ -410,21 +412,25 @@ function runIntro(){
 
   if ( stageNum == 1 ) {
 
+    tint(51, 65, 85, 100);
     image(image1, 0, 0, width, height);
     typeWriter(firstLines);
 
   } else if ( stageNum == 2 ) {
 
+    tint(51, 65, 85, 80);
     image(image2, 0, 0, width, height);
     typeWriter(secLines);
 
   } else if ( stageNum == 3 ) {
 
+    tint(51, 65, 85, 60);
     image(image3, 0, 0, width, height);
     typeWriter(thirdLines);
 
   } else if ( stageNum == 4 ){
 
+    tint(51, 65, 85, 40);
     image(image4, 0, 0, width, height);
     typeWriter(finalLines);
 
@@ -436,6 +442,8 @@ function drawBoard( board, boardsAnswer, baseNums){
 
   textSize(18);
   completionNum = 0;
+
+  image(image5, 0, 0, width, height);
 
   fill(229, 231, 235);
   rect(40, 50, 315, 315);
@@ -544,6 +552,7 @@ function draw() {
 
     drawBoard(board1, board1Answer, set1);
     textStyle(BOLD);
+    fill(255)
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
