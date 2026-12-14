@@ -418,19 +418,18 @@ function runIntro(){
 
   } else if ( stageNum == 2 ) {
 
-    tint(51, 65, 85, 80);
+    tint(51, 65, 85, 100);
     image(image2, 0, 0, width, height);
     typeWriter(secLines);
 
   } else if ( stageNum == 3 ) {
 
-    tint(51, 65, 85, 60);
+    tint(51, 65, 85, 100);
     image(image3, 0, 0, width, height);
     typeWriter(thirdLines);
 
   } else if ( stageNum == 4 ){
 
-    tint(51, 65, 85, 40);
     image(image4, 0, 0, width, height);
     typeWriter(finalLines);
 
@@ -552,7 +551,7 @@ function draw() {
 
     drawBoard(board1, board1Answer, set1);
     textStyle(BOLD);
-    fill(255)
+    fill(255);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }
@@ -561,6 +560,7 @@ function draw() {
 
     drawBoard(board2, board2Answer, set2);
     textStyle(BOLD);
+    fill(255);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
    
@@ -570,6 +570,7 @@ function draw() {
 
     drawBoard(board3, board3Answer, set3);
     textStyle(BOLD);
+    fill(255);
     text('Percent completed: ' + (int(completionNum / 81 * 100)) + ' %', 100, 30);
 
   }

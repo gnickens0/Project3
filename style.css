@@ -2,10 +2,55 @@ html, body {
   margin: 0;
   padding: 0;
   align-items: center;
+  text-align: center;
 }
+
+body {
+
+  background-color: #a68a64;
+
+}
+
+p {
+
+  text-align: justify;
+  margin: 40px;
+
+}
+
+main {
+
+  background-color: aliceblue;
+  margin: auto;
+  padding: 20px;
+
+}
+
+
 canvas {
 
   display: block;
   margin-inline: auto;
   
+}
+
+a {
+
+  text-align: justify;
+  text-decoration: none;
+  margin: 20px;
+  color: #47361d;
+
+}
+
+a:hover { 
+
+  color: #e5e7eb;
+
+}
+
+a:visited {
+
+  color: #334155
+
 }
